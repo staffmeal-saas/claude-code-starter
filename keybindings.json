@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-keybindings.json",
+  "//": "Personnalise tes raccourcis. Doc : https://docs.claude.com/claude-code/keybindings",
+  "bindings": [
+    {
+      "//": "Ctrl+L : clear l'écran sans perdre le contexte de la conversation",
+      "key": "ctrl+l",
+      "action": "clear-screen"
+    },
+    {
+      "//": "Ctrl+R : recherche dans l'historique des prompts",
+      "key": "ctrl+r",
+      "action": "search-history"
+    }
+  ]
+}

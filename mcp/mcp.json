@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/mcp.json",
+  "//": "Serveurs MCP recommandés. Copie ce fichier vers ~/.claude/mcp.json (ou .mcp.json à la racine d'un projet) et active ce dont tu as besoin.",
+  "//_DOC": "https://modelcontextprotocol.io | https://docs.claude.com/claude-code/mcp",
+
+  "mcpServers": {
+
+    "//_filesystem": "Accès filesystem avec scope limité (recommandé pour ne pas exposer tout ~/).",
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/YOUR_USERNAME/projects"
+      ]
+    },
+
+    "//_github": "Lecture/écriture GitHub (issues, PRs, releases). Requiert un PAT avec scope 'repo'.",
+    "//_github_DISABLED": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_REPLACE_ME"
+      }
+    },
+
+    "//_chrome-devtools": "Contrôle d'un Chrome headless pour debug front. Très utile pour tester des features web visuellement.",
+    "//_chrome-devtools_DISABLED": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp"]
+    },
+
+    "//_postgres": "Lecture seule sur une base Postgres locale. Idéal pour explorer un schéma sans risque.",
+    "//_postgres_DISABLED": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://user:pass@localhost:5432/dbname"
+      ]
+    },
+
+    "//_brave-search": "Recherche web via Brave Search API. Utile pour des requêtes hors documentation.",
+    "//_brave-search_DISABLED": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "REPLACE_ME"
+      }
+    }
+  }
+}

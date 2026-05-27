@@ -1,0 +1,87 @@
+{
+  "//": "Version commentée du settings.json — référence uniquement (Claude Code ne lit pas les // dans le JSON, garde-les ici comme doc).",
+
+  "theme": "dark | light | dark-daltonized | light-daltonized",
+
+  "model": "claude-opus-4-7 | claude-sonnet-4-6 | claude-haiku-4-5-20251001",
+
+  "permissions": {
+    "//": "Voir https://docs.claude.com/claude-code/iam pour la syntaxe complète.",
+    "allow": [
+      "Tool(pattern)",
+      "Bash(npm test:*)",
+      "Bash(git diff)",
+      "Read(~/projects/**)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(sudo:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Write(/etc/**)"
+    ]
+  },
+
+  "env": {
+    "//_EDITOR": "Éditeur par défaut pour git commit --amend etc.",
+    "EDITOR": "nano",
+
+    "//_TIMEOUTS": "Timeouts en ms pour les commandes Bash",
+    "BASH_DEFAULT_TIMEOUT_MS": "120000",
+    "BASH_MAX_TIMEOUT_MS": "600000",
+
+    "//_TOKENS": "Token GitHub si tu veux que Claude crée des PRs etc.",
+    "GITHUB_TOKEN": "ghp_..."
+  },
+
+  "hooks": {
+    "//_DOC": "https://docs.claude.com/claude-code/hooks",
+
+    "SessionStart": [
+      {
+        "matcher": "startup | resume | clear",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/session-start.sh" }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Bash | Edit | Write | * (tout)",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/pre-bash-guard.sh" }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/post-edit-format.sh" }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/stop-notify.sh" }
+        ]
+      }
+    ],
+
+    "//_EVENTS_DISPO": "SessionStart, SessionEnd, UserPromptSubmit, PreToolUse, PostToolUse, Notification, Stop, SubagentStop, PreCompact"
+  },
+
+  "//_AUTRES_OPTIONS": {
+    "statusLine": {
+      "type": "command",
+      "command": "echo '🤖 ready'"
+    },
+    "outputStyle": "default",
+    "alwaysThinkingEnabled": false
+  }
+}

@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets (ne devrait jamais y en avoir, mais au cas où)
+.env
+.env.local
+*.key
+*.pem
+credentials.json
+
+# Backups créés par install.sh
+*.bak.*
+
+# Logs
+*.log
