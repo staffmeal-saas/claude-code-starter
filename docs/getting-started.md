@@ -86,7 +86,22 @@ Toujours dans un projet git :
 
 → Liste tes TODOs classés par criticité.
 
-## 7. (Optionnel) Activer un MCP (3 min)
+## 7. Vérifier la statusline tokens (30s)
+
+Au prochain prompt, tu devrais voir une ligne en bas type :
+
+```
+🤖 opus-4.7 | 💬 12.4k/200k (6%) | 💰 $0.14 session | $1.82 today
+```
+
+C'est [`ccusage`](https://github.com/ryoppippi/ccusage) qui tourne (téléchargé automatiquement par `npx` à la première exécution — peut prendre 5-10s la 1ère fois).
+
+Si tu vois rien :
+- Vérifie que Node.js est installé : `node --version`
+- Test manuel : `npx -y ccusage statusline` (doit afficher quelque chose)
+- Désactiver : commente le bloc `"statusLine"` dans `settings.json`
+
+## 8. (Optionnel) Activer un MCP (3 min)
 
 ```bash
 $EDITOR ~/.claude/mcp.json

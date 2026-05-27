@@ -62,6 +62,13 @@ for tool in prettier ruff gofmt rustfmt; do
   fi
 done
 
+# Check : Node.js (requis pour la statusline ccusage)
+if command -v node >/dev/null 2>&1; then
+  ok "node trouvé (statusline ccusage activée)"
+else
+  warn "node non trouvé — la statusline ccusage ne s'affichera pas (install via https://nodejs.org ou commente le bloc statusLine dans settings.json)"
+fi
+
 echo
 
 # ─── Backup de l'existant ────────────────────────────────────────────────────

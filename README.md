@@ -11,6 +11,7 @@
 ## ✨ Ce que tu obtiens
 
 - 🛡️ **Hook de sécurité** — bloque automatiquement `rm -rf /`, `git push --force main`, fork bombs, etc.
+- 📊 **Statusline tokens & coût** — voir en temps réel ta conso via [`ccusage`](https://github.com/ryoppippi/ccusage)
 - 📂 **Contexte au démarrage** — branche git, dernier commit, status CI, TODOs affichés dès l'ouverture
 - 🎨 **Auto-formatage** — prettier/ruff/gofmt/rustfmt déclenchés après chaque édition
 - 🔔 **Notifs macOS** — alerte sonore quand Claude finit une tâche longue
