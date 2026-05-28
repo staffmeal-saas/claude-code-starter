@@ -53,6 +53,50 @@
 
 ---
 
+## 🧠 Mémoire
+
+Deux systèmes complémentaires pour ne jamais perdre le fil entre les conversations.
+
+### Niveau 1 — Auto-memory natif Claude Code
+
+Claude Code gère un système de mémoire persistante dans `~/.claude/projects/<dir>/memory/`. Quatre types de mémoire à utiliser activement :
+
+| Type | Quoi | Quand save |
+|---|---|---|
+| **user** | profil, rôle, préférences, expertise | nouvel info sur qui je suis |
+| **feedback** | règles que je donne (corrections OU validations) | je corrige, OU je valide une approche non-évidente |
+| **project** | contexte ongoing d'un projet (deadlines, motivations) | je donne du context qui n'est pas dans le code |
+| **reference** | pointeurs vers systèmes externes (Linear, Notion…) | je mentionne où trouver de l'info ailleurs |
+
+**Format** : un fichier `.md` par mémoire + une ligne d'index dans `MEMORY.md`. Toujours frontmatter avec `name`, `description`, `metadata.type`. Lier les mémoires connexes avec `[[autre-nom]]`.
+
+**À ne PAS save** : conventions visibles dans le code, git history, recettes de debug, contenu de CLAUDE.md, état éphémère d'une conversation.
+
+### Niveau 2 — Vault local Markdown
+
+Notes manuelles + auto-archive de sessions dans `~/notes/` (override avec `CLAUDE_NOTES_DIR`).
+
+Structure :
+- `daily/YYYY-MM-DD.md` — journal du jour (rempli par hook `session-end.sh` + `/note`)
+- `projects/<name>.md` — contexte par projet
+- `knowledge/<topic>.md` — concepts, how-tos
+- `decisions/<adr>.md` — décisions importantes (ADR-style)
+
+Slash commands :
+- `/note "<truc à retenir>"` — sauve un fact dans le daily du jour
+- `/recall <sujet>` — cherche dans le vault et synthétise les sources
+
+Le vault est en Markdown pur, donc consultable sans outil. Compatible Obsidian, Logseq, Foam si tu veux un graphe visuel par-dessus (voir `mcp/mcp.json` pour activer le MCP filesystem dessus).
+
+### Comment articuler les deux
+
+- **Auto-memory** = ce qui doit influencer le **comportement futur** de Claude (préférences, règles, contexte projet stable)
+- **Vault** = ce qui doit rester **consultable par toi humain** (notes de réunion, décisions, idées en cours)
+
+Une décision technique importante va souvent dans les **deux** : `decisions/<adr>.md` (le détail) + une mémoire `project` qui pointe vers le fichier (`[[decisions/auth-jwt]]`).
+
+---
+
 *Pour aller plus loin, voir aussi :*
 - `~/.claude/CLAUDE.md` (ce fichier, global)
 - `<project>/CLAUDE.md` (spécifique à un projet — override le global)

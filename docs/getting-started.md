@@ -101,7 +101,34 @@ Si tu vois rien :
 - Test manuel : `npx -y ccusage statusline` (doit afficher quelque chose)
 - Désactiver : commente le bloc `"statusLine"` dans `settings.json`
 
-## 8. (Optionnel) Activer un MCP (3 min)
+## 8. Tester la mémoire (1 min)
+
+Le pack ajoute un **vault Markdown local** (`~/notes/` par défaut, override avec `CLAUDE_NOTES_DIR`) avec auto-archivage des sessions et 2 slash commands.
+
+Test rapide :
+
+```
+/note On teste le système de mémoire du starter pack — ça marche.
+```
+
+→ Devrait créer `~/notes/daily/2026-05-28.md` avec ta note + un confirm court.
+
+Puis :
+```
+/recall starter pack
+```
+
+→ Doit retrouver la note que tu viens d'écrire.
+
+À la **fin** de la session (`/clear` ou `/exit`), le hook `session-end.sh` ajoute aussi un bloc résumé dans le daily du jour avec : projet, session ID, premier prompt, nombre de tool calls.
+
+**Couplé à l'auto-memory natif** de Claude Code (`~/.claude/projects/<dir>/memory/`), tu as :
+- **Auto-memory** = Claude se souvient de toi entre conversations (préférences, projets, règles)
+- **Vault** = toi tu retrouves les infos plus tard (journal, décisions, notes)
+
+Voir la section **Mémoire** du `CLAUDE.md` installé pour les bonnes pratiques.
+
+## 9. (Optionnel) Activer un MCP (3 min)
 
 ```bash
 $EDITOR ~/.claude/mcp.json

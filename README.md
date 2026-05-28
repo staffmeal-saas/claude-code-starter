@@ -16,8 +16,9 @@
 - 🎨 **Auto-formatage** — prettier/ruff/gofmt/rustfmt déclenchés après chaque édition
 - 🔔 **Notifs macOS** — alerte sonore quand Claude finit une tâche longue
 - 🤖 **5 agents customs** — code reviewer, test writer, docs writer, security auditor, fast explorer
-- ⚡ **5 slash commands** — `/ship`, `/debug`, `/refactor`, `/todo`, `/explain`
-- 🔌 **Config MCP** — serveurs recommandés (filesystem, github, chrome-devtools)
+- ⚡ **7 slash commands** — `/ship`, `/debug`, `/refactor`, `/todo`, `/explain`, `/note`, `/recall`
+- 🧠 **Mémoire persistante** — auto-memory natif + vault Markdown local (`~/notes/`), auto-archivage des sessions
+- 🔌 **Config MCP** — serveurs recommandés (filesystem, github, chrome-devtools, obsidian)
 - 📚 **Cookbook complet** — exemples de hooks, agents, commands pour aller plus loin
 
 ---
@@ -51,7 +52,8 @@ claude-code-starter/
 │   ├── session-start.sh     #   → contexte projet au démarrage
 │   ├── pre-bash-guard.sh    #   → bloque commandes dangereuses
 │   ├── post-edit-format.sh  #   → auto-format après édition
-│   └── stop-notify.sh       #   → notif macOS en fin de tâche
+│   ├── stop-notify.sh       #   → notif macOS en fin de tâche
+│   └── session-end.sh       #   → archive auto dans ~/notes/daily/
 │
 ├── agents/                  # Subagents spécialisés
 │   ├── code-reviewer.md
@@ -61,11 +63,13 @@ claude-code-starter/
 │   └── explorer.md
 │
 ├── commands/                # Slash commands custom
-│   ├── ship.md              #   /ship   — lint+test+commit+push
-│   ├── debug.md             #   /debug  — analyse logs/stack
+│   ├── ship.md              #   /ship    — lint+test+commit+push
+│   ├── debug.md             #   /debug   — analyse logs/stack
 │   ├── refactor.md          #   /refactor
-│   ├── todo.md              #   /todo   — scan TODO/FIXME du repo
-│   └── explain.md           #   /explain
+│   ├── todo.md              #   /todo    — scan TODO/FIXME du repo
+│   ├── explain.md           #   /explain
+│   ├── note.md              #   /note    — sauve une note dans ~/notes/daily/
+│   └── recall.md            #   /recall  — cherche un sujet dans ~/notes/
 │
 ├── mcp/
 │   └── mcp.json             # Serveurs MCP recommandés

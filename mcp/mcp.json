@@ -47,6 +47,16 @@
       "env": {
         "BRAVE_API_KEY": "REPLACE_ME"
       }
+    },
+
+    "//_notes-vault": "Accès au vault Markdown local (~/notes/). Si tu utilises Obsidian/Logseq/Foam, pointe sur le path de ton vault. Le starter pack utilise déjà ce vault via les commandes /note et /recall (en pur bash), donc ce MCP n'est utile que si tu veux que Claude puisse parcourir/éditer le vault avec ses outils MCP plutôt que via Bash.",
+    "//_notes-vault_DISABLED": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/YOUR_USERNAME/notes"
+      ]
     }
   }
 }
